@@ -8,7 +8,7 @@ const LEARNING_CALENDAR = (() => {
     return Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day));
   };
   const monday=date=>date-((new Date(date).getUTCDay()+6)%7)*day;
-  const defaultStart=()=>monday(today())-6*7*day;
+  const defaultStart=()=>monday(today());
   const weekFor=(start,date)=>Math.floor((date-start)/(7*day))+1;
   const firstDay=(start,week)=>start+(week-1)*7*day;
   const short=date=>new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',month:'long',day:'numeric'}).format(date);

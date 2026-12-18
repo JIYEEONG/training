@@ -1,7 +1,7 @@
 const ARCADE_FILES = [
   "./agenda.js",
   "./arcade-content.js",
-  "./arcade.js",
+  "./arcade.js?v=2",
   "./assets/app-192.png",
   "./assets/app-512.png",
   "./assets/arcade/cactus.webp",
@@ -111,14 +111,15 @@ const ARCADE_FILES = [
   "./garden-motion.js",
   "./garden.js",
   "./index.html",
-  "./learning-calendar.js",
+  "./learning-calendar.js?v=2",
   "./learning-evaluation.js",
   "./manifest.webmanifest",
   "./mobile-app.css",
-  "./norimadang.css",
+  "./norimadang.css?v=2",
   "./picture-book.css",
   "./picture-book.js",
-  "./prototype.js",
+  "./prototype.js?v=2",
   "./roadmap.js",
+  "./weekly.js",
   "./styles.css"
 ];
