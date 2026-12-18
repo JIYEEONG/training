@@ -188,6 +188,7 @@ button,input,select,textarea{font-family:inherit}
 .week-quiz .art:empty{display:none}
 .week-quiz .choice:not([aria-pressed=true]) .choice-state{display:none}
 .weekly-board .tiles+.tiles{margin-top:7px}
+.week-quiz .scene img,.weekly-board>img{aspect-ratio:3/2;object-fit:contain}
 .weekly-board>img{margin:auto;max-height:210px}
 .weekly-board p{font-weight:700;font-size:1.02em}
 .week-finish>.btn{width:100%}
@@ -211,7 +212,7 @@ button,input,select,textarea{font-family:inherit}
 .week-quiz .task-card .choice .art:empty{display:none}
 .week-quiz .task-card .choice .choice-state{height:auto;line-height:1.3}
 .week-quiz .task-card .choice{min-height:86px}
-.week-quiz [data-action=quiz-grade],.week-quiz [data-action=quiz-next]{flex:1}
+.week-quiz [data-action=quiz-grade],.week-quiz [data-action=quiz-next]{flex:1;scroll-margin-bottom:12px}
 .week-quiz [data-action=quiz-next]{font-size:1.08em}
 .week-quiz .notice{font-weight:650}
 @media(max-width:699px),(max-height:539px){
