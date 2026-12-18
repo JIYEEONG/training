@@ -39,12 +39,18 @@
  if(legacySchedule)state.schedule=state.schedule.map(item=>({...item,date:AGENDA.parse(item.date)?item.date:AGENDA.key(calendar.today()),kind:item.kind==='study'?'study':'personal'}));
  let agendaBack='schedule', addingSchedule=false;
  let scheduleDraft={};
- const newCalendar=!Number.isFinite(state.planStart);
- if(newCalendar)state.planStart=calendar.defaultStart();
+ // Reset only the old demo offset. Existing weekly submissions and paused work keep their dates.
+ const newCalendar=!state.weeklyVersion||!Number.isFinite(state.planStart);
+ if(!Number.isFinite(state.planStart)||(!state.weeklyVersion&&!state.quiz?.slot&&
+    !Object.keys(state.mandatory).length&&!state.results.some(r=>r.mode==='required'))){
+   state.planStart=calendar.defaultStart();
+ }
+ state.weeklyVersion=1;
+ state.weekDrafts ||= {};
  const planWeek=()=>calendar.safeWeek(state.planStart);
  let planDisplay='calendar', shownMonth=null;
  let lastLearning=null;
- let mode='initial', code='M', level=1, dataTab='self';
+ let mode=state.planMode||'initial', code='M', level=1, dataTab='self';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const icon=(id,cls='')=>'<img class="'+cls+'" src="assets/icons/'+id+'.png" alt="">';
  const visualTitle=(tag,label,pic)=>'<'+tag+' class="visual-title">'+icon(pic)+'<span>'+label+'</span></'+tag+'>';
@@ -61,7 +67,7 @@
  const date=()=>new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Seoul'}).format(new Date());
  const modal=(title,body)=>{dialog.innerHTML='<div class="stack"><h2 id="dialog-title">'+title+'</h2>'+body+'</div>';dialog.showModal();};
  const levelItems=(a,n)=>LIFE_BANK.filter(q=>q.code===a&&q.level===n);
- const question=id=>LIFE_BANK.find(q=>q.id===id);
+ const question=WEEKLY.question;
  const closeFor=(preferred)=>'<div class="row">'+act('close',preferred||'닫기','btn outline')+'</div>';
  function suggestion(){
   const latest=state.results.filter(e=>e.status!=='skip');
@@ -76,7 +82,7 @@
   const today=AGENDA.events(state.schedule,calendar.today());
   const remaining=today.filter(e=>!e.done);
   return '<div class="stack home-garden"><div><span class="eyebrow">'+date()+'</span><h1>'+esc(state.profile.alias)+'님, 안녕하세요!</h1></div>'+
-  GARDEN.view(state.garden,calendar.today(),act,!!state.gardenPaused,GARDEN_CLOCK.read())+
+  weekCard()+GARDEN.view(state.garden,calendar.today(),act,!!state.gardenPaused,GARDEN_CLOCK.read())+
   '<div class="columns"><section class="card stack tight home-agenda">'+visualTitle('h2','오늘 일정','1f4c5')+
   '<p class="small">오늘 할 일 '+remaining.length+'개 남았어요</p>'+
   AGENDA.list(today,esc,act)+
@@ -126,50 +132,80 @@
    if(!q)return learn();
    const slot=question(q.ids[q.index]), memory=slot.scene.startsWith('memory:');
    const reveal=!memory||q.reveal;
-   return '<div class="stack">'+href('learn','← 학습으로','text-link')+
-    '<section class="task-card stack tight"><div class="row between">'+pill(slot.area+' · '+levels[slot.level]+' · '+(q.index+1)+' / '+q.ids.length)+act('pause','잠시 쉬기','btn outline')+'</div>'+
-    '<h1>'+esc(slot.title)+'</h1>'+(memory&&reveal?'':'<div class="stimulus" data-picture>'+contextFor(slot)+(slot.scene.startsWith('scene:')?slot.visual.replace('alt=""','alt="'+sceneDescriptions[slot.scene.split(':')[1]]+'"'):slot.visual)+PICTURE_BOOK.expand+'</div>')+
+   const week=q.slot?Number(q.slot.split('-')[0]):0;
+   const progress=week?weeklyProgress(week,q.slot):null;
+   const counter=week?week+'주차 · '+slot.area+' · '+levels[slot.level]:slot.area+' · '+levels[slot.level]+' · '+(q.index+1)+' / '+q.ids.length;
+   const nextLabel=week?(progress.next?'다음 활동':'결과 보기'):'다음으로';
+   return '<div class="stack'+(week?' week-quiz':'')+'">'+
+    (week?'<div class="week-heading">'+href('plan/'+week,'← 활동 목록','text-link')+'<strong>'+progress.done+' / 6개 제출</strong></div>':href('learn','← 학습으로','text-link'))+
+    '<section class="task-card stack tight"><div class="row between">'+pill(counter)+act('pause','잠시 쉬기','btn outline')+'</div>'+
+    '<h1>'+esc(slot.title)+'</h1>'+(memory&&reveal?'':'<div class="stimulus" data-picture>'+(week?'':contextFor(slot))+(slot.scene.startsWith('scene:')?slot.visual.replace('alt=""','alt="'+sceneDescriptions[slot.scene.split(':')[1]]+'"'):slot.visual)+PICTURE_BOOK.expand+'</div>')+
     (reveal?'<h2>'+esc(slot.prompt)+'</h2><div class="choices" style="--choices:'+slot.options.length+'">'+slot.options.map((b,i)=>act('quiz-pick','<span class="art">'+b.visual+'</span><span>'+esc(b.text)+'</span><span class="choice-state">'+(q.pick===i?'✓ 선택함':'')+'</span>','choice','data-id="'+i+'" aria-pressed="'+(q.pick===i)+'" '+(q.graded?'disabled':''))).join('')+'</div>':
      '<p>그림을 충분히 살펴본 뒤 보기로 넘어가요.</p>'+act('memory','그림을 봤어요','btn primary'))+
     (q.graded?'<p class="notice" role="status">'+(q.pick===slot.correct?'맞았어요. ':'다시 살펴봐요. ')+esc(slot.feedback)+'</p>':'')+
-    (reveal?'<div class="row between">'+(q.graded?'':act('skip','건너뛰기','btn outline'))+(q.graded?act('quiz-next','다음으로','btn primary'):act('quiz-grade','답 확인','btn primary',q.pick===null?'disabled':''))
+    (reveal?'<div class="row between">'+(q.graded?'':act('skip','건너뛰기','btn outline'))+(q.graded?act('quiz-next',nextLabel,'btn primary'):act('quiz-grade','답 확인','btn primary',q.pick===null?'disabled':''))
      +'</div>'+(q.pick===null&&!q.graded?'<p class="small">보기 하나를 고르면 답을 확인할 수 있어요.</p>':''):'')+'</section></div>';
  }
  function planTasks(week){
-  return ROADMAP[mode==='updated'?1:0].slice((week-1)*2,week*2).map((unit,ui)=>({
-   area:unit.area,
-   tasks:unit.items.map((item,si)=>{
-    const slot=week+'-'+ui+'-'+si+'-'+item.id, tier='ABC'.indexOf(item.level)+1;
-    const match=week>6&&['짚기','표시','동그라미'].includes(item.method)&&LIFE_BANK.find(q=>q.skill===item.id.split('-')[0]&&q.level===tier);
-    return {slot,title:item.label,match,entry:state.mandatory[slot]};
-   })
-  }));
+  return WEEKLY.groups(week,mode,state.mandatory);
+ }
+ function weeklyProgress(week,after){
+  const groups=planTasks(week);
+  const tasks=groups.flatMap(g=>g.tasks);
+  const done=tasks.filter(t=>t.entry).length;
+  const index=tasks.findIndex(t=>t.slot===after);
+  const ordered=tasks.slice(index+1).concat(tasks.slice(0,index+1));
+  const pending=tasks.find(t=>!t.entry&&t.slot===state.quiz?.slot&&!state.quiz.graded&&t.slot!==after)
+    ||ordered.find(t=>!t.entry&&state.weekDrafts[t.slot]);
+  const next=pending||ordered.find(t=>!t.entry);
+  return {groups,tasks,done,next};
+ }
+ function weekButton(task,label,kind){
+  return act('mandatory',label,kind,'data-item="'+task.match.id+'" data-slot="'+task.slot+'" aria-label="'+esc(label+' · '+task.match.title)+'"');
+ }
+ function progressLine(tasks){
+  return '<div class="week-meter" aria-hidden="true">'+tasks.map(t=>'<span class="'+(t.entry?'filled':'')+'"></span>').join('')+'</div>';
+ }
+ function weekCard(week=planWeek()){
+  const {tasks,done,next}=weeklyProgress(week);
+  const current=calendar.weekFor(state.planStart,calendar.today());
+  const resume=next&&(state.quiz?.slot===next.slot||state.weekDrafts[next.slot]);
+  const heading=week===current?'이번 주 학습':week===12?'마지막 주 학습':'주간 학습';
+  return '<section class="week-card" aria-label="'+heading+'">'+
+   '<div class="week-heading"><h2>'+week+'주차 학습</h2>'+href('plan/'+week,'활동 6개 보기 ›','week-link')+'</div>'+
+   '<div class="week-count">'+progressLine(tasks)+'<span>'+done+' / 6개 제출</span></div>'+
+   (next?'<div class="week-preview">'+icon(A[next.match.code][1])+'<div><span>'+next.match.area+' · '+levels[next.match.level]+'</span><h3>'+esc(next.match.title)+'</h3></div></div>'+
+    weekButton(next,resume?'이어서 풀기':done?'다음 활동 시작':'학습 시작하기','btn primary week-start'):
+    '<h3>활동 6개를 모두 마쳤어요.</h3>'+href('evaluation','영역별 결과 보기','btn primary week-start'))+
+   '</section>';
  }
  function planDetail(param){
   const n=calendar.safeWeek(state.planStart,param);
-  const groups=planTasks(n);
-  const count=groups.flatMap(group=>group.tasks).filter(task=>task.entry).length;
-  const step=(task)=>task.entry?pill(task.entry==='done'?'완료':'다시 연습','wait'):
-    task.match?act('mandatory','시작','btn outline tick','aria-label="'+esc(task.title)+' 시작" data-item="'+task.match.id+'" data-slot="'+task.slot+'"'):pill(n<=6?'학습지 배부':'학습지 활동','soft');
-  return '<div class="plan-layout stack tight">'+href(agendaBack,'← 일정 달력','text-link')+
-   visualTitle('h1','12주 학습 일정','1f4c5')+
-   '<section class="plan-picker" aria-label="학습 일정 고르기">'+calendar.render(state.planStart,n,shownMonth,planDisplay,act,week=>({done:planTasks(week).flatMap(group=>group.tasks).filter(task=>task.entry).length}))+'</section>'+
-   '<section class="card plan-activities stack tight" aria-label="'+n+'주차 활동"><div class="row between"><h2 id="week-detail" tabindex="-1">'+n+'주차 필수 활동</h2>'+pill(count+' / 6개 제출','soft')+'</div><p class="small">'+calendar.range(state.planStart,n)+'</p>'+
-   groups.map(group=>'<section class="plan-unit">'+visualTitle('h3',A[group.area][0],A[group.area][1])+group.tasks.map(task=>'<div class="activity"><strong>'+esc(task.title)+'</strong>'+step(task)+'</div>').join('')+'</section>').join('')+
+  const {groups,tasks,done,next}=weeklyProgress(n);
+  const step=task=>{
+   const pending=state.quiz?.slot===task.slot&&!state.quiz.graded||state.weekDrafts[task.slot];
+   const label=pending?'이어하기':task.entry==='done'?'복습':task.entry?'다시 풀기':'시작';
+   return '<div class="activity"><div><strong>'+esc(task.match.title)+'</strong><small>'+levels[task.match.level]+' · '+(task.entry==='done'?'정답':task.entry?'다시 연습':esc(task.match.skill==='A4'?'줄마다 다르게 세기':task.title))+'</small></div>'+
+     weekButton(task,label,'btn tick '+(next===task?'primary':'outline'))+'</div>';
+  };
+  const arrow=(delta,label)=>act('week',delta<0?'‹':'›','plan-nav','aria-label="'+label+'" data-week="'+(n+delta)+'" '+(n+delta<1||n+delta>12?'disabled':''));
+  return '<div class="plan-layout stack tight">'+
+   '<div class="week-heading"><h1>12주 학습 일정</h1>'+href(agendaBack,'일정 달력 ›','week-link')+'</div>'+
+   '<section class="plan-activities stack tight" aria-label="'+n+'주차 활동">'+
+   '<div class="week-select">'+arrow(-1,'이전 주')+'<div><h2 id="week-detail" tabindex="-1">'+n+'주차 필수 활동</h2><p>'+calendar.range(state.planStart,n)+'</p></div>'+arrow(1,'다음 주')+'</div>'+
+   '<div class="week-count">'+progressLine(tasks)+'<span>'+done+' / 6개 제출</span></div>'+
+   groups.map(group=>'<section class="plan-unit">'+visualTitle('h3',A[group.area][0],A[group.area][1])+group.tasks.map(step).join('')+'</section>').join('')+
+   '</section><section class="plan-picker" aria-label="학습 일정 고르기">'+calendar.render(state.planStart,n,shownMonth,planDisplay,act,week=>({done:weeklyProgress(week).done}))+'</section>'+
    '<details class="record-more"'+(mode==='updated'?' open':'')+'><summary>학습 계획 설정</summary><div class="row">'+
-   [['initial','최초 계획'],['updated','6주 점검 후']].map(([id,label])=>act('version',label,'btn outline','data-mode="'+id+'" aria-pressed="'+(mode===id)+'"')).join('')+'</div></details></section></div>';
+   [['initial','최초 계획'],['updated','6주 점검 후']].map(([id,label])=>act('version',label,'btn outline','data-mode="'+id+'" aria-pressed="'+(mode===id)+'"')).join('')+'</div></details></div>';
  }
  function recordSummary(){
-  const week=planWeek(), activeWeek=calendar.weekFor(state.planStart,calendar.today());
-  const tasks=planTasks(week).flatMap(group=>group.tasks);
-  const done=tasks.filter(x=>x.entry).length, next=tasks.find(x=>x.match&&!x.entry);
   const history=[...state.results.map(x=>({title:x.title,at:x.at,status:x.status==='skip'?'건너뜀':x.status==='retry'?'다시 연습':x.hint?'도움 뒤 완료':'완료'})),
     ...state.tests.filter(x=>templates[x.id]).map(x=>({title:templates[x.id].title,at:x.at,status:x.outcome==='skip'?'건너뜀':'완료'}))].sort((a,b)=>b.at.localeCompare(a.at));
   const historyDate=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric'});
   const row=x=>'<li class="history-item"><div><strong>'+esc(x.title)+'</strong><time>'+historyDate.format(new Date(x.at))+'</time></div>'+pill(x.status,'soft')+'</li>';
   const recordLabel=(pic,label)=>icon(pic)+'<span>'+label+'</span><span class="record-arrow" aria-hidden="true">›</span>';
-  return '<div class="record-simple">'+visualTitle('h1','내 기록','1f4d7')+'<section class="record-week"><span class="rec-label">'+(activeWeek>12?'마지막 주':'이번 주')+' · '+week+'주차</span><h2>필수 활동 '+done+' / '+tasks.length+'개</h2><progress value="'+done+'" max="'+tasks.length+'" aria-label="'+week+'주차 제출한 필수 활동"></progress>'+
-    (next?'<p>다음 활동은 <strong>'+esc(next.title)+'</strong>예요.</p>'+act('mandatory','다음 활동 시작','btn primary','data-item="'+next.match.id+'" data-slot="'+next.slot+'"'):done===tasks.length?'<p>이번 주 활동을 모두 마쳤어요.</p>'+href('learn','다른 학습 고르기','btn primary'):'<p>지금 열 수 있는 필수 문제를 모두 풀었어요.</p>'+href('learn','다른 학습 고르기','btn primary'))+'</section>'+
+  return '<div class="record-simple">'+visualTitle('h1','내 기록','1f4d7')+weekCard()+
     '<section class="record-hub" aria-label="학습 기록과 일정">'+
     '<details class="record-archive recent-log"><summary class="record-hub-row">'+recordLabel('1f4d7','최근 학습')+'</summary>'+
     (history.length?'<ul class="record-history">'+history.slice(0,2).map(row).join('')+'</ul>':'<p class="record-empty">첫 문제를 풀면 여기에 남아요.</p>')+'</details>'+
@@ -211,6 +247,18 @@
    '<div class="row"><button type="submit" class="btn primary">저장하기</button><span id="saved-label" class="small" role="status"></span></div></form></div>';
  }
  function result(){
+  if(loc()[1]==='week'){
+   const week=calendar.safeWeek(state.planStart,loc()[2]);
+   const {tasks,done}=weeklyProgress(week);
+   if(done<6)return planDetail(week);
+   const correct=tasks.filter(t=>t.entry==='done').length;
+   return '<div class="stack week-finish">'+visualTitle('h1',week+'주차 학습 완료','1f4d7')+
+    '<section class="week-card"><h2>6개 모두 제출했어요</h2>'+progressLine(tasks)+
+    '<p>정답 '+correct+'개 · 다시 연습 '+(6-correct)+'개</p>'+
+    href('plan/'+week,correct===6?'활동 목록 보기':'다시 연습하기','btn primary week-start')+'</section>'+
+    href('record','내 기록 보기','btn outline')+href('home','홈으로','btn outline')+'</div>';
+  }
+
   const r=state.results.at(-1), test=state.tests.at(-1), rec=suggestion();
   const info=loc()[1]==='test'&&test ? (test.id==='practice'?'그림을 고르는 연습을 마쳤어요.':test.outcome==='skip'?'응답하지 않은 활동으로 남겼어요.':'두 목적을 고른 기록과 하나씩 확인한 기록을 남겼어요.') :
    (r?.status==='retry'?'같은 영역의 그림 문제를 한 번 더 연습할 수 있어요.':'오늘의 활동 기록을 확인해 보세요.');
@@ -229,7 +277,7 @@
   if(screen!=='plan')shownMonth=null;
   if(screen!=='schedule'){addingSchedule=false;scheduleDraft={};}
   GARDEN_MOTION.stop();
-  const views={home,schedule:()=>agenda(value),learn:ARCADE_UI.catalogue,activities:learn,levels:()=>ARCADE_UI.level(value),game:()=>ARCADE_UI.game(value,Number(tier)),record:recordSummary,evaluation:()=>LEARNING_EVALUATION.detail(LEARNING_EVALUATION.summary(state.results,A),icon,href),plan:()=>planDetail(value),chat,data,test:()=>testContent(value),quiz:liveQuestion,result};
+  const views={home,schedule:()=>agenda(value),learn:()=>weekCard()+ARCADE_UI.catalogue(),activities:learn,levels:()=>ARCADE_UI.level(value),game:()=>ARCADE_UI.game(value,Number(tier)),record:recordSummary,evaluation:()=>LEARNING_EVALUATION.detail(LEARNING_EVALUATION.summary(state.results,A),icon,href),plan:()=>planDetail(value),chat,data,test:()=>testContent(value),quiz:liveQuestion,result};
   main.innerHTML=markup((views[screen]||home)());
   const scene=main.querySelector('.garden-scene');
   if(scene)GARDEN_MOTION.setVisitors(scene,!!state.gardenPaused);
@@ -247,7 +295,12 @@
    list=[...list].sort((a,b)=>rank(a)-rank(b));
   }
   if(!list.length)return;
-  state.quiz={ids:list,index:0,pick:null,reveal:false,graded:false,slot};
+  const previous=state.quiz;
+  if(previous?.slot&&!previous.graded)state.weekDrafts[previous.slot]=previous;
+  if(slot&&previous&&!previous.slot)state.freeQuiz=previous;
+  state.quiz=(slot&&state.weekDrafts[slot])||{ids:list,index:0,pick:null,reveal:false,graded:false,slot};
+  if(slot)delete state.weekDrafts[slot];
+  else delete state.freeQuiz;
   save();go('quiz');
  }
  function reply(userText){
@@ -271,12 +324,25 @@
  function outcome(status){
   const s=state.quiz, q=question(s.ids[s.index]);
   const event={mode:s.slot?'required':'practice',item:q.id,title:q.title,code:q.code,level:q.level,status,hint:!!s.hint,at:new Date().toISOString()};
+  if(s.slot)event.slot=s.slot;
   state.results.push(event);
   if(s.slot){if(status!=='skip')state.mandatory[s.slot]=status;}else state.learn[q.id]=status;
   save();
  }
  function nextQuiz(){
   const s=state.quiz;
+  if(s.slot){
+   const week=Number(s.slot.split('-')[0]);
+   const {next}=weeklyProgress(week,s.slot);
+   state.quiz=state.freeQuiz||null;
+   delete state.freeQuiz;
+   if(next&&next.slot!==s.slot){
+    begin(next.match.code,next.match.level,next.match.id,next.slot);
+   }else{
+    save();go(next?'plan/'+week:'result/week/'+week);
+   }
+   return;
+  }
   if(s.index===s.ids.length-1){state.quiz=null;save();go('result');}
   else {s.index++;s.pick=null;s.reveal=false;s.graded=false;s.hint=false;save();render(true);}
  }
@@ -336,9 +402,19 @@
    case 'recommended':{if(state.quiz){go('quiz');break;}const r=suggestion();begin(r.code,r.level,null,null,true);break;}
    case 'mandatory':{const q=question(d.item);if(q)begin(q.code,q.level,q.id,d.slot);break;}
    case 'memory':s.reveal=true;save();render();refocus('quiz-pick','id','0');break;
-   case 'quiz-pick':s.pick=Number(d.id);save();render();refocus('quiz-pick','id',d.id);break;
-   case 'quiz-grade':if(s&&!s.graded&&s.pick!==null){s.graded=true;outcome(s.pick===question(s.ids[s.index]).correct?'done':'retry');render();refocus('quiz-next');}break;
-   case 'quiz-next':nextQuiz();break;
+   case 'quiz-pick':
+    s.pick=Number(d.id);save();render();refocus('quiz-pick','id',d.id);
+    if(s.slot)main.querySelector('[data-action=quiz-grade]').scrollIntoView({block:'nearest'});
+    break;
+   case 'quiz-grade':
+    if(s&&!s.graded&&s.pick!==null){
+     s.graded=true;
+     outcome(s.pick===question(s.ids[s.index]).correct?'done':'retry');
+     render();refocus('quiz-next');
+     if(s.slot)main.querySelector('[data-action=quiz-next]').scrollIntoView({block:'nearest'});
+    }
+    break;
+   case 'quiz-next':if(s?.graded)nextQuiz();break;
    case 'test-pick':{
     const at=t.picked.indexOf(d.id), limit=t.stage?1:2;
     if(at>=0)t.picked.splice(at,1);
@@ -365,7 +441,7 @@
     render();
     const heading=main.querySelector('#week-detail');
     heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'nearest'});
+    main.scrollTop=0;scrollTo(0,0);
     break;
    }
    case 'plan-view':planDisplay=d.view;render();refocus('plan-view','view',planDisplay);break;
@@ -377,7 +453,7 @@
     (arrow.disabled?main.querySelector('[data-action=plan-month]:not(:disabled)'):arrow)?.focus({preventScroll:true});
     break;
    }
-   case 'version':mode=d.mode;render();refocus('version','mode',mode);break;
+   case 'version':mode=d.mode;state.planMode=mode;save();render();refocus('version','mode',mode);break;
    case 'chat-send':reply(d.message);break;
    case 'data-tab':dataTab=d.tab;render();refocus('data-tab','tab',dataTab);break;
   }
@@ -426,7 +502,7 @@
  const checkNewDay=()=>{
   if(visitGarden()){
    save();
-   if(['home',undefined].includes(loc()[0]))render();
+   if(['home','learn','record','plan',undefined].includes(loc()[0]))render();
   }
  };
  let weatherTimer;

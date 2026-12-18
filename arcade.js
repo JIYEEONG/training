@@ -18,7 +18,7 @@ const ARCADE_UI = (() => {
   function catalogue(){
     const shown=C.games.filter(g=>filter==='all'||g.area===filter);
     const {gameResume,quiz,test}=host.get();
-    const resume=gameResume?'game/'+gameResume.game+'/'+gameResume.level:test?'test/'+test.id:quiz?'quiz':null;
+    const resume=gameResume?'game/'+gameResume.game+'/'+gameResume.level:test?'test/'+test.id:quiz&&!quiz.slot?'quiz':null;
     return '<div class="arc-root arc-library"><section class="arc-hero"><div class="arc-art"><img src="assets/scenes/scene-14.webp" alt="동네 광장에서 만난 정희와 영수"></div><div class="arc-hero-text"><span class="arc-eyebrow">놀이마당</span><h1>생활 속 그림 학습</h1><p>한 번에 세 문제, 내 속도로 풀어요.</p>'+
       (resume?to(resume,'하던 학습 이어하기','arc-btn main'):'')+'</div></section>'+
       '<div class="arc-section-head"><h2>학습 고르기</h2><span>'+shown.length+'가지</span></div>'+
