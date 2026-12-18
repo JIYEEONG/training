@@ -206,7 +206,7 @@ button,input,select,textarea{font-family:inherit}
 .plan-unit .activity strong{font-size:1.04em}
 .week-quiz .task-card .btn.primary:disabled{background:#e4e6df;color:#555c53;border-color:#b1b6ab}
 .week-quiz .task-card .choice[aria-pressed=true]{color:#233c2c}
-.week-quiz .task-card .choice .art img{max-height:116px}
+.week-quiz .task-card .choice .art img{max-height:116px;aspect-ratio:1}
 .week-quiz .task-card .choice .art{min-height:0}
 .week-quiz .task-card .choice .art:empty{display:none}
 .week-quiz .task-card .choice .choice-state{height:auto;line-height:1.3}
