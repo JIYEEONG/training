@@ -1,0 +1,48 @@
+.garden-frame{position:relative;width:min(100%,330px);aspect-ratio:1;margin-inline:auto}
+.garden-scene .garden-frame .plant-picture{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.garden-backdrop,.garden-window{position:absolute;inset:0;width:100%;height:100%}
+.garden-backdrop::after{content:'';position:absolute;left:21%;right:21%;bottom:6%;height:5%;background:#37251348;filter:blur(6px);border-radius:50%}
+.garden-window{object-fit:contain}
+.garden-period{position:absolute;z-index:2;top:9px;left:9px;padding:3px 10px;border-radius:7px;background:#fbf7e9;color:#394936;font-size:.9rem;font-weight:760;box-shadow:0 1px 4px #32281944}
+.garden-visitor-slot{position:absolute;inset:0;pointer-events:none}
+.garden-creatures,.garden-effect,.garden-effect-slot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.garden-creatures{overflow:hidden}
+.garden-effect-slot{overflow:hidden}
+.garden-rest,.garden-creatures[data-quiet=true] .garden-moving{display:none}
+.garden-creatures[data-quiet=true] .garden-rest{display:inline}
+.garden-creatures .flight-streak{fill:none;stroke:#fffae9;stroke-opacity:.78;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:5 2}
+.flight-glint{fill:#ffe7a3;stroke:#86704b;stroke-width:.4}
+.garden-flier .flutter,.garden-ladybug .flutter{transform-box:fill-box;transform-origin:center;animation:garden-flap .5s ease-in-out infinite alternate}
+.garden-flier.butterfly .flutter{animation-duration:.85s}
+@keyframes garden-flap{from{transform:scaleX(.76)}to{transform:scaleX(1)}}
+.garden-ladybug .walking{transform-box:fill-box;transform-origin:center;animation:garden-step .62s ease-in-out infinite alternate}
+@keyframes garden-step{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.garden-creatures.motion-paused .flutter,.garden-creatures.motion-paused .walking,.garden-creatures.motion-paused .walk-tracks{animation-play-state:paused}
+.landing-ring{fill:none;stroke:#f9dfaa;stroke-width:2}
+.walk-tracks{fill:#513c2b;stroke:#e9d1a2;stroke-width:.8;animation:walk-trail 1s ease-in-out infinite alternate}
+@keyframes walk-trail{from{opacity:.32}to{opacity:.82}}
+.garden-feedback{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 9px}
+.garden-pause{min-height:44px;padding:3px 6px;border:0;background:transparent;color:#34513d;text-decoration:underline;text-underline-offset:3px;font-size:.84em;font-weight:720;text-align:left}
+.garden-feedback .garden-status{line-height:1.4}
+.garden-effect .effect-arrival{animation:garden-effect-in .32s ease-out both}
+@keyframes garden-effect-in{from{opacity:0}to{opacity:1}}
+.garden-tool-art{filter:drop-shadow(0 1px 1px #38291e76)}
+.water-flow path{fill:none;stroke:#b3dbd4;stroke-width:3.7;stroke-linecap:round;stroke-dasharray:3 9;filter:drop-shadow(0 1px 1px #426762);animation:garden-pour .46s linear infinite}
+.water-flow path:nth-child(2){animation-delay:-.14s}.water-flow path:nth-child(3){animation-delay:-.21s}
+@keyframes garden-pour{to{stroke-dashoffset:-36}}
+.water-ripple{fill:none;stroke:#bad8ca;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:garden-ripple .8s ease-out infinite}
+@keyframes garden-ripple{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.8);opacity:0}}
+.soil-tool,.food-tool{transform-box:fill-box;transform-origin:center;animation:garden-tip .88s ease-in-out both}
+@keyframes garden-tip{0%{rotate:-12deg;translate:0 -9px}65%{rotate:14deg}100%{rotate:4deg;translate:0 0}}
+.soil-grains>*,.food-grains>*{fill:#81563e;stroke:#f8dfba;stroke-width:1;animation:garden-grains .75s ease-in .26s infinite}
+.soil-grains>:nth-child(even),.food-grains>:nth-child(even){animation-delay:.44s}
+.food-grains circle{fill:#f2c967;stroke:#735b3d}
+@keyframes garden-grains{0%{translate:0 -7px;opacity:0}22%{opacity:1}90%,100%{translate:0 44px;opacity:0}}
+.song-notes path{fill:#eed3a3;stroke:#5c412b;stroke-width:2;stroke-linejoin:round;animation:garden-note 1.4s ease-out infinite}
+.song-notes g:nth-child(2) path{animation-delay:-.64s}.song-notes g:nth-child(3) path{animation-delay:-.35s}
+@keyframes garden-note{0%{translate:0 16px;opacity:0}20%{opacity:1}83%,100%{translate:0 -32px;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .garden-creatures .garden-moving{display:none}.garden-creatures .garden-rest{display:inline}
+  .garden-effect *,.garden-creatures *{animation:none!important}
+  .garden-pause{display:none}
+}
