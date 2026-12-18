@@ -1,7 +1,7 @@
-importScripts('./precache.js?v=3');
+importScripts('./precache.js?v=4');
 
 const prefix = 'norimadang:' + self.registration.scope + ':';
-const version = prefix + 'v3';
+const version = prefix + 'v4';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(ARCADE_FILES.map(file => new Request(file, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });

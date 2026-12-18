@@ -115,7 +115,7 @@ const ARCADE_FILES = [
   "./learning-evaluation.js",
   "./manifest.webmanifest",
   "./mobile-app.css",
-  "./norimadang.css?v=3",
+  "./norimadang.css?v=4",
   "./picture-book.css",
   "./picture-book.js",
   "./prototype.js?v=2",
