@@ -1,75 +1,72 @@
-# 놀이마당 | 시니어 일상·인지 학습
+# 놀이마당 | 시니어의 일상 학습과 복습
 
-**[놀이마당 열기](https://jiyeeong.github.io/training/)** · [1주차 활동 6개](https://jiyeeong.github.io/training/#plan/1) · [인쇄용 학습지](worksheets/daily-life.pdf)
+**[놀이마당 열기](https://jiyeeong.github.io/training/)** · [1주차 활동 6개](https://jiyeeong.github.io/training/#plan/1) · [worksheet · 검사 결과별 맞춤 학습지](https://github.com/JIYEEONG/worksheet#readme)
 
-놀이마당은 어르신이 일상 속 장면을 담은 그림으로 인지 기능을 연습하는 웹 앱입니다. **한 문제만 풀고 쉬어도 혼자서 학습을 이어 갈 수 있도록** 다음에 풀 문제를 홈에 남겨 둡니다.
+어르신이 **한 문제만 풀고 쉬어도 혼자서 이어 갈 수 있도록** 풀던 문제와 고른 답을 저장합니다. 한 주의 여섯 문제를 마치면 틀린 문제만 골라 복습할 수 있습니다.
 
-| 시니어의 학습 불편 | 놀이마당의 해결 방법 | 실제 화면 |
-| --- | --- | --- |
-| 무엇부터 풀지 정하기 어렵다 | 홈에 이번 주 첫 문제와 **학습 시작하기**를 함께 보여 줍니다. | [01 학습 시작](#01-1주차-학습-시작) |
-| 어디까지 풀었는지 기억하기 어렵다 | 풀던 문제와 고른 답을 저장하고 홈에 **이어서 풀기**를 표시합니다. | [02 이어 풀기](#02-중단한-문제와-이어-풀기) |
-| 틀린 문제를 일일이 찾아야 한다 | 오답 수를 알려 주고 틀린 문제에만 **다시 풀기**를 표시합니다. | [03 오답 복습](#03-학습-결과와-오답-복습) |
-| 다음에 무엇을 연습할지 모르겠다 | **내 기록**에서 영역별 정답률과 해당 연습을 함께 보여 줍니다. | [04 다음 연습](#04-영역별-기록과-다음-연습) |
-| 작은 글씨와 그림을 구분하기 어렵다 | **큰 글자**로 글씨를 키우고 **크게 보기**로 그림을 확대합니다. | [05 화면 확대](#05-글자와-그림-확대) |
+| 시니어의 학습 불편 | 놀이마당의 해결 방법과 실제 화면 |
+| --- | --- |
+| 어디서 시작할지 모르겠다 | [홈에서 이번 주 첫 문제 시작](#01-홈에서-시작하는-1주차-학습) |
+| 어디까지 풀었는지 잊기 쉽다 | [고른 답을 저장하고 멈춘 문제부터 이어 풀기](#02-잠시-쉬기와-이어-풀기) |
+| 틀린 문제를 찾기 어렵다 | [틀린 문제에만 다시 풀기 표시](#03-주간-결과와-오답-복습) |
+| 다음에 무엇을 풀지 모르겠다 | [영역별 기록에서 자유 연습 선택](#04-내-기록과-자유-연습) |
+| 작은 글씨와 그림을 구분하기 어렵다 | [큰 글자와 그림 확대](#05-큰-글자와-그림-확대) |
 
-## 01 1주차 학습 시작
+## 01 홈에서 시작하는 1주차 학습
 
-1주차에는 **집중 3문제와 계획 3문제**를 풉니다. 홈에서 바로 시작하면 ‘빨래에서 장갑 찾기’가 열립니다. 다른 문제부터 풀고 싶을 때는 **활동 6개 보기**에서 고릅니다.
-
-| 홈의 첫 문제 | 활동 6개 보기 | 장갑 선택과 채점 |
+| 학습 시작하기 | 장갑 선택과 채점 | 쉬었다가 돌아온 홈 |
 | :---: | :---: | :---: |
-| <img src="docs/screens/garden.png" width="250" alt="홈 상단의 1주차 학습 카드에 빨래에서 장갑 찾기와 학습 시작하기 버튼이 보입니다."> | <img src="docs/screens/week.png" width="250" alt="1주차 집중과 계획에 속한 여섯 문제 옆에 시작 버튼이 있습니다."> | <img src="docs/screens/weekly-first.png" width="250" alt="장갑을 고르고 답을 확인하면 1개 제출로 바뀌고 다음 활동 버튼이 나타납니다."> |
+| [<img src="docs/screens/garden.png" width="250" alt="홈 상단의 1주차 학습 카드에 빨래에서 장갑 찾기와 학습 시작하기 버튼이 보입니다.">](docs/screens/garden.png) | [<img src="docs/screens/weekly-first.png" width="250" alt="장갑을 고르고 답을 확인하면 1개 제출로 바뀌고 다음 활동 버튼이 나타납니다.">](docs/screens/weekly-first.png) | [<img src="docs/screens/history.png" width="250" alt="첫 문제를 마친 뒤 홈에서 두 번째 문제인 찾는 그림을 바꿔요를 이어서 풉니다.">](docs/screens/history.png) |
 
-## 02 중단한 문제와 이어 풀기
+홈에서 **학습 시작하기**를 누르면 ‘빨래에서 장갑 찾기’가 열립니다. 첫 문제를 마치고 두 번째 문제에서 쉬면 홈에 **1 / 6개 제출**과 **이어서 풀기**가 보입니다.
 
-두 번째 문제에서 ‘사과 2개, 우유 2개’를 고른 뒤 **잠시 쉬기 → 나중에 계속**을 누릅니다. 다음에 홈에서 **이어서 풀기**를 누르면 전에 고른 답에 선택 표시가 남아 있습니다.
+## 02 잠시 쉬기와 이어 풀기
 
-| 답을 고른 뒤 잠시 쉬기 | 홈에서 두 번째 문제 확인 | 선택한 답으로 이어 풀기 |
+‘사과 2개, 우유 2개’를 고르고 **잠시 쉬기 → 나중에 계속**을 누릅니다. 돌아왔을 때 선택 표시가 남아 있어 **답 확인**만 누르면 됩니다.
+
+| 나중에 계속 | 돌아온 뒤에도 남은 선택 표시 |
+| :---: | :---: |
+| [<img src="docs/screens/week-rest.png" width="275" alt="사과 2개와 우유 2개를 고른 뒤 잠시 쉬기를 누르면 나중에 계속 버튼이 나타납니다.">](docs/screens/week-rest.png) | [<img src="docs/screens/week-resume.png" width="275" alt="홈에서 이어서 풀기를 누르면 사과 2개와 우유 2개에 선택 표시가 남아 있습니다.">](docs/screens/week-resume.png) |
+
+## 03 주간 결과와 오답 복습
+
+1주차에는 집중과 계획을 세 문제씩 연습합니다. 비를 피할 물건으로 신발을 고른 예입니다. **다시 풀기**에서 우산을 고르면 **정답은 5개에서 6개로 늘고 제출 수는 6개로 유지됩니다.**
+
+| 정답 5개 · 다시 연습 1개 | 다시 풀 문제 찾기 | 우산 선택과 해설 |
 | :---: | :---: | :---: |
-| <img src="docs/screens/week-rest.png" width="250" alt="사과 2개와 우유 2개를 고른 뒤 잠시 쉬기를 누르면 나중에 계속 버튼이 나타납니다."> | <img src="docs/screens/history.png" width="250" alt="첫 문제를 마친 뒤 홈에서 두 번째 문제인 찾는 그림을 바꿔요를 이어서 풉니다."> | <img src="docs/screens/week-resume.png" width="250" alt="홈에서 이어서 풀기를 누르면 사과 2개와 우유 2개에 선택 표시가 남아 있습니다."> |
+| [<img src="docs/screens/week-summary.png" width="250" alt="6개 모두 제출한 뒤 정답 5개와 다시 연습 1개가 표시됩니다.">](docs/screens/week-summary.png) | [<img src="docs/screens/week-review.png" width="250" alt="여섯 활동 중 비 오기 전에 챙겨요 한 문제에만 다시 풀기 버튼이 보입니다.">](docs/screens/week-review.png) | [<img src="docs/screens/week-correct.png" width="250" alt="우산을 고르자 비를 피하려면 우산을 챙긴다는 설명과 결과 보기 버튼이 나타납니다.">](docs/screens/week-correct.png) |
 
-## 03 학습 결과와 오답 복습
+## 04 내 기록과 자유 연습
 
-여섯 문제를 마치고 **결과 보기**를 누르면 ‘정답 5개 · 다시 연습 1개’가 보입니다. 비를 피할 물건으로 신발을 골랐던 문제에서 우산을 고르면 **정답은 6개로 늘고 제출 수는 6개로 유지됩니다.**
+이 사례에서 복습 후 집중과 계획은 각각 100%로, 아직 풀지 않은 영역은 ‘—’로 표시됩니다. 여섯 영역을 모두 연습하면 그래프의 점이 이어집니다. **평가 상세보기**에서 ‘자리’를 살펴보고 **화분 자리 기억 열기**로 연습을 이어 갈 수 있습니다.
 
-| 1주차 결과 | 틀린 문제 다시 풀기 | 우산을 고른 이유 |
+| 1주차 복습 직후 | 여섯 영역의 기록 예시 | 연습할 활동 선택 |
 | :---: | :---: | :---: |
-| <img src="docs/screens/week-summary.png" width="250" alt="6개 모두 제출한 뒤 정답 5개와 다시 연습 1개가 표시됩니다."> | <img src="docs/screens/week-review.png" width="250" alt="여섯 활동 중 비 오기 전에 챙겨요 한 문제에만 다시 풀기 버튼이 보입니다."> | <img src="docs/screens/week-correct.png" width="250" alt="우산을 고르자 비를 피하려면 우산을 챙긴다는 설명과 결과 보기 버튼이 나타납니다."> |
+| [<img src="docs/screens/week-saved.png" width="250" alt="다시 푼 뒤에도 제출 수는 6개이며 집중과 계획의 정답률은 각각 100%입니다.">](docs/screens/week-saved.png) | [<img src="docs/screens/results.png" width="250" alt="여섯 영역에 모두 기록이 쌓인 경우의 정답률 그래프">](docs/screens/results.png) | [<img src="docs/screens/practice.png" width="250" alt="말과 자리 영역의 풀이 기록과 관련 학습 버튼">](docs/screens/practice.png) |
 
-## 04 영역별 기록과 다음 연습
+## 05 큰 글자와 그림 확대
 
-1주차 복습을 마친 예시에서는 집중과 계획이 각각 100%이고, 아직 풀지 않은 영역은 ‘—’로 남습니다. 여섯 영역을 모두 연습하면 그래프의 점이 이어집니다. **평가 상세보기**에서 ‘자리’의 풀이 기록을 보고 **화분 자리 기억 열기**를 누르면 위치를 기억하는 연습이 시작됩니다.
-
-| 복습 후 1주차 기록 | 여섯 영역의 정답률 예시 | 영역별 연습 선택 |
-| :---: | :---: | :---: |
-| <img src="docs/screens/week-saved.png" width="250" alt="다시 푼 뒤에도 제출 수는 6개이며 집중과 계획의 정답률은 각각 100%입니다."> | <img src="docs/screens/results.png" width="250" alt="여섯 영역에 모두 기록이 쌓인 경우의 정답률 그래프"> | <img src="docs/screens/practice.png" width="250" alt="말과 자리 영역의 풀이 기록과 관련 학습 버튼"> |
-
-## 05 글자와 그림 확대
-
-같은 문제에서 제목과 보기의 글씨를 키우거나 장갑의 무늬만 자세히 볼 수 있습니다. 그림 아래 **크게 보기**를 누르면 **더 확대**와 **닫기**가 나타납니다.
+**큰 글자**를 누르면 질문과 보기의 글씨가 커집니다. 장갑의 무늬를 자세히 볼 때는 그림 아래 **크게 보기 → 더 확대**를 누릅니다.
 
 | 기본 화면 | 큰 글자 | 그림 확대 |
 | :---: | :---: | :---: |
-| <img src="docs/screens/read-normal.png" width="250" alt="기본 글자 크기로 표시한 빨래에서 장갑 찾기 문제"> | <img src="docs/screens/read-large.png" width="250" alt="큰 글자를 켜서 문제 제목과 질문, 보기의 글씨가 커진 화면"> | <img src="docs/screens/read-zoom.png" width="250" alt="그림 크게 보기 창에서 더 확대한 장갑의 무늬와 모자"> |
+| [<img src="docs/screens/read-normal.png" width="250" alt="기본 글자 크기로 표시한 빨래에서 장갑 찾기 문제">](docs/screens/read-normal.png) | [<img src="docs/screens/read-large.png" width="250" alt="큰 글자를 켜서 문제 제목과 질문, 보기의 글씨가 커진 화면">](docs/screens/read-large.png) | [<img src="docs/screens/read-zoom.png" width="250" alt="그림 크게 보기 창에서 더 확대한 장갑의 무늬와 모자">](docs/screens/read-zoom.png) |
 
-## 12주 학습 계획과 생활 일정
 
-매주 두 영역에서 세 문제씩 **12주 동안 72개 활동**을 진행합니다. 월요일에 새 주가 시작되며 지난주 문제도 다시 열 수 있습니다. 달력에서 개인 일정과 학습 일정을 함께 확인하고, 홈에서 국화를 돌볼 수 있습니다.
+## 학습 일정과 이용 안내
 
 <details>
-<summary><strong>일정 달력과 국화 돌봄, 학습 안내</strong></summary>
+<summary><strong>주간 활동과 일상 일정</strong></summary>
 
-달력의 파란 네모는 개인 일정, 초록 원은 학습 일정입니다. 한 주에 사흘 이상 방문하면 다음 월요일에 국화가 한 단계 자랍니다. 하루 한 번씩 방문을 세고 12단계에서 꽃이 활짝 핍니다.
+매주 월요일에 새 주가 시작됩니다. 12주 동안 매주 여섯 문제씩 총 72개 활동을 진행하며 지난주 문제도 다시 풀 수 있습니다. 달력에서는 개인 일정을 파란 네모로, 학습 일정을 초록 원으로 표시합니다.
 
-| 산책과 학습 일정 | 추천 학습 안내 |
-| :---: | :---: |
-| <img src="docs/screens/calendar.png" width="250" alt="달력에서 산책 일정과 그림 학습 일정을 구분합니다."> | <img src="docs/screens/chat.png" width="250" alt="추천 학습을 물어보고 연습을 시작하는 예시"> |
+| 1주차 여섯 활동 | 산책과 학습 일정 | 추천 학습 안내 |
+| :---: | :---: | :---: |
+| [<img src="docs/screens/week.png" width="250" alt="1주차 집중과 계획에 속한 여섯 문제 옆에 시작 버튼이 있습니다.">](docs/screens/week.png) | [<img src="docs/screens/calendar.png" width="250" alt="달력에서 산책 일정과 그림 학습 일정을 구분합니다.">](docs/screens/calendar.png) | [<img src="docs/screens/chat.png" width="250" alt="추천 학습을 물어보고 연습을 시작하는 예시">](docs/screens/chat.png) |
 
-**AI 챗봇**은 브라우저에 저장한 풀이 기록과 도움 사용 여부에 따라 정해진 규칙으로 연습할 활동을 추천합니다.
+한 주에 사흘 이상 방문하면 다음 월요일에 홈의 국화가 한 단계 자랍니다. **AI 챗봇**은 정해진 규칙에 따라 풀이 기록과 도움 사용 여부를 참고해 활동을 추천합니다.
 
 </details>
-
-## 학습 자료와 기록 기준
 
 <details>
 <summary><strong>여섯 영역의 자유 연습과 생활 테스트</strong></summary>
@@ -78,7 +75,7 @@
 
 | 활동 선택 | 난이도 선택 |
 | :---: | :---: |
-| <img src="docs/screens/activities.png" width="280" alt="여섯 영역별로 자유 연습을 고르는 화면"> | <img src="docs/screens/levels.png" width="250" alt="화분 개수에 따라 선택하는 세 단계"> |
+| [<img src="docs/screens/activities.png" width="280" alt="여섯 영역별로 자유 연습을 고르는 화면">](docs/screens/activities.png) | [<img src="docs/screens/levels.png" width="250" alt="화분 개수에 따라 선택하는 세 단계">](docs/screens/levels.png) |
 
 | 영역 | 연습할 활동 | 단계별 변화 |
 | --- | --- | --- |
@@ -93,7 +90,7 @@
 
 | 말의 짝 찾기 | 정답과 다음 문제 |
 | :---: | :---: |
-| <img src="docs/screens/question.png" width="250" alt="전화하는 모습을 보고 물건을 고르는 문제"> | <img src="docs/screens/answer.png" width="250" alt="전화기 선택 후 정답 확인과 다음 문제 버튼"> |
+| [<img src="docs/screens/question.png" width="250" alt="전화하는 모습을 보고 물건을 고르는 문제">](docs/screens/question.png) | [<img src="docs/screens/answer.png" width="250" alt="전화기 선택 후 정답 확인과 다음 문제 버튼">](docs/screens/answer.png) |
 
 [생활 테스트와 그림 문제](https://jiyeeong.github.io/training/#activities)에는 **큰 그림 54문항**과 **생활 테스트 3종**이 따로 있습니다. ‘장보기 연습’에서 물건을 고르는 방법을 익힌 뒤 ‘비 오는 날 장보기’와 ‘햇빛 아래 소풍’에서 준비물을 고릅니다. 처음 고른 물건과 쓰임을 확인하며 고른 물건은 따로 기록합니다.
 
@@ -111,7 +108,8 @@
 
 </details>
 
-## 인쇄용 학습지와 진행자 안내
+<details>
+<summary><strong>인쇄용 학습지와 진행자 안내</strong></summary>
 
 [인쇄용 PDF](worksheets/daily-life.pdf) · [편집용 Word](worksheets/daily-life.docx)
 
@@ -119,13 +117,14 @@
 
 PDF 2~3쪽은 주차별 일정표, 4~39쪽은 문제, 40~42쪽은 진행자용 정답표입니다. 가족이나 진행자는 다시 연습할 문제와 도움을 준 내용을 정답표에 기록할 수 있습니다.
 
-## 이용 환경과 기록 관리
+</details>
 
-별도 가입 없이 브라우저에서 실행합니다. 별칭, 일정, 학습 기록과 가족 공유 의사는 현재 브라우저에 저장합니다. 다른 기기로 동기화되지 않으며, 브라우저의 사이트 데이터를 지우면 기록도 사라집니다. 가족 공유를 선택해도 기록을 외부로 보내지 않습니다.
+## 기록 관리와 실행 환경
 
-현재 버전은 브라우저에서 학습 과정을 체험하는 앱입니다. 보호자 인증과 리포트 전송, 학습관리시스템 연동, 외부 AI 모델 연결은 향후 검토 항목입니다.
+별칭, 일정, 학습 기록은 현재 브라우저에 저장됩니다. 다른 기기로 동기화되지 않으며 사이트 데이터를 지우면 기록도 사라집니다. 가족 공유를 선택해도 기록을 외부로 보내지 않습니다.
 
-## 소스 구성과 로컬 실행
+<details>
+<summary><strong>소스 구성과 로컬 실행</strong></summary>
 
 저장소 루트에서 다음 명령을 실행한 뒤 브라우저에서 `http://127.0.0.1:8000/`을 엽니다. 별도 빌드 과정은 없습니다.
 
@@ -133,13 +132,13 @@ PDF 2~3쪽은 주차별 일정표, 4~39쪽은 문제, 40~42쪽은 진행자용 �
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-| 기능 | 주요 파일 |
-| --- | --- |
-| 시작 화면과 메뉴, 브라우저 저장 | `index.html`, `prototype.js` |
-| 국화와 일정 | `garden.js`, `garden-clock.js`, `agenda.js`, `learning-calendar.js` |
-| 주간 활동과 문제 연결 | `weekly.js`, `roadmap.js` |
-| 문항과 채점 | `arcade-content.js`, `arcade.js`, `bank.js` |
-| 학습 평가와 대화 | `learning-evaluation.js`, `baekgu-chat.js` |
-| 홈 화면 설치와 오프라인 실행 | `manifest.webmanifest`, `sw.js`, `precache.js` |
+- **시작 화면과 메뉴, 브라우저 저장**  `index.html`, `prototype.js`
+- **국화와 일정**  `garden.js`, `garden-clock.js`, `agenda.js`, `learning-calendar.js`
+- **주간 활동과 문제 연결**  `weekly.js`, `roadmap.js`
+- **문항과 채점**  `arcade-content.js`, `arcade.js`, `bank.js`
+- **학습 평가와 대화**  `learning-evaluation.js`, `baekgu-chat.js`
+- **홈 화면 설치와 오프라인 실행**  `manifest.webmanifest`, `sw.js`, `precache.js`
 
 HTTPS 또는 로컬 환경에서 첫 접속 시 앱 파일 저장을 마치면 오프라인에서도 다시 열 수 있습니다. 글꼴은 [Pretendard 라이선스](assets/fonts/OFL.txt)를 따릅니다.
+
+</details>
